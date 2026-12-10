@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "amirapk"
+version = "0.5.0"
+description = "کتابخانه‌ای برای اپلیکیشن بله"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Amir", email = "you@example.com" }
+]
+keywords = ["bale", "messenger", "api", "bot"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "build>=1.2", "twine>=5"]
+
+[project.urls]
+Homepage = "https://github.com/USERNAME/amirapk"
+Repository = "https://github.com/USERNAME/amirapk"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/amirapk"]
+
+[tool.ruff]
+line-length = 100
