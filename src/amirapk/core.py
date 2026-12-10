@@ -199,6 +199,49 @@ class Client:
     # ==========================================
     # ۸. بستن کلاینت
     # ==========================================
+
+    def send_animation(self, chat_id: int | str, animation: str, caption: str | None = None) -> dict:
+        return self._call("sendAnimation", chat_id=chat_id, animation=animation, caption=caption)
+
+    def edit_message_reply_markup(self, chat_id: int | str, message_id: int, reply_markup: dict | None = None) -> dict:
+        return self._call("editMessageReplyMarkup", chat_id=chat_id, message_id=message_id, reply_markup=reply_markup)
+
+    def create_chat_invite_link(self, chat_id: int | str) -> dict:
+        return self._call("createChatInviteLink", chat_id=chat_id)
+
+    def revoke_chat_invite_link(self, chat_id: int | str, invite_link: str) -> dict:
+        return self._call("revokeChatInviteLink", chat_id=chat_id, invite_link=invite_link)
+
+    def export_chat_invite_link(self, chat_id: int | str) -> str:
+        return self._call("exportChatInviteLink", chat_id=chat_id)
+
+    def ban_chat_member(self, chat_id: int | str, user_id: int) -> bool:
+        return self._call("banChatMember", chat_id=chat_id, user_id=user_id)
+
+    def unban_chat_member(self, chat_id: int | str, user_id: int) -> bool:
+        return self._call("unbanChatMember", chat_id=chat_id, user_id=user_id)
+
+    def unpin_all_chat_messages(self, chat_id: int | str) -> bool:
+        return self._call("unpinAllChatMessages", chat_id=chat_id)
+
+    def upload_sticker_file(self, user_id: int, png_sticker: str) -> dict:
+        return self._call("uploadStickerFile", user_id=user_id, png_sticker=png_sticker)
+
+    def create_new_sticker_set(self, user_id: int, name: str, title: str, png_sticker: str, emojis: str) -> bool:
+        return self._call("createNewStickerSet", user_id=user_id, name=name, title=title, png_sticker=png_sticker, emojis=emojis)
+
+    def add_sticker_to_set(self, user_id: int, name: str, png_sticker: str, emojis: str) -> bool:
+        return self._call("addStickerToSet", user_id=user_id, name=name, png_sticker=png_sticker, emojis=emojis)
+
+    def ask_review(self, chat_id: int | str) -> dict:
+        return self._call("askReview", chat_id=chat_id)
+
+    def inquire_transaction(self, transaction_id: str) -> dict:
+        return self._call("inquireTransaction", transaction_id=transaction_id)
+
+    def create_invoice_link(self, title: str, description: str, payload: str, provider_token: str, prices: list) -> str:
+        return self._call("createInvoiceLink", title=title, description=description, payload=payload, provider_token=provider_token, prices=prices)
+
     def close(self):
         self._http.close()
 
