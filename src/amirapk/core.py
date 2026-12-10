@@ -242,6 +242,47 @@ class Client:
     def create_invoice_link(self, title: str, description: str, payload: str, provider_token: str, prices: list) -> str:
         return self._call("createInvoiceLink", title=title, description=description, payload=payload, provider_token=provider_token, prices=prices)
 
+
+    # ===== متدهای مدیریت منو و وضعیت =====
+    def set_my_commands(self, commands: list) -> bool:
+        """تنظیم منوی دستورات ربات."""
+        return self._call("setMyCommands", commands=commands)
+
+    def get_my_commands(self) -> list:
+        """دریافت منوی دستورات ربات."""
+        return self._call("getMyCommands")
+
+    def send_chat_action(self, chat_id: int | str, action: str) -> bool:
+        """نمایش وضعیت (مثلاً typing یا upload_photo)."""
+        return self._call("sendChatAction", chat_id=chat_id, action=action)
+
+    # ===== متدهای دانلود فایل =====
+    def download_file(self, file_id: str, save_path: str) -> str:
+        """دانلود فیزیکی فایل با استفاده از file_id."""
+        file_info = self.get_file(file_id)
+        file_path = file_info.get("file_path")
+        if not file_path:
+            raise Exception("مسیر فایل پیدا نشد.")
+        
+        url = f"https://tapi.bale.ai/file/bot{self._token}/{file_path}"
+        resp = self._http.get(url)
+        with open(save_path, "wb") as f:
+            f.write(resp.content)
+        return save_path
+
+    # ===== متدهای تاپیک (Forum Topics) =====
+    def create_forum_topic(self, chat_id: int | str, name: str) -> dict:
+        """ساخت تاپیک جدید در گروه."""
+        return self._call("createForumTopic", chat_id=chat_id, name=name)
+
+    def edit_forum_topic(self, chat_id: int | str, message_thread_id: int, name: str) -> bool:
+        """ویرایش نام تاپیک."""
+        return self._call("editForumTopic", chat_id=chat_id, message_thread_id=message_thread_id, name=name)
+
+    def delete_forum_topic(self, chat_id: int | str, message_thread_id: int) -> bool:
+        """حذف تاپیک."""
+        return self._call("deleteForumTopic", chat_id=chat_id, message_thread_id=message_thread_id)
+
     def close(self):
         self._http.close()
 
