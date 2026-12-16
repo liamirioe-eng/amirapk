@@ -283,6 +283,36 @@ class Client:
         """حذف تاپیک."""
         return self._call("deleteForumTopic", chat_id=chat_id, message_thread_id=message_thread_id)
 
+
+    # ===== متدهای جدید Bot API بله =====
+    def set_my_settings(self, settings: dict) -> bool:
+        """تغییر تنظیمات ربات (از جمله عضویت در گروه‌ها)."""
+        return self._call("setMySettings", settings=settings)
+
+    def set_my_name(self, name: str) -> bool:
+        """تغییر نام ربات."""
+        return self._call("setMyName", name=name)
+
+    def get_my_name(self) -> dict:
+        """دریافت نام فعلی ربات."""
+        return self._call("getMyName")
+
+    def set_my_description(self, description: str) -> bool:
+        """تغییر توضیحات/پیام خوش‌آمد ربات."""
+        return self._call("setMyDescription", description=description)
+
+    def get_my_description(self) -> dict:
+        """دریافت توضیحات فعلی ربات."""
+        return self._call("getMyDescription")
+
+    def set_my_profile_photo(self, photo: str) -> bool:
+        """تغییر عکس پروفایل ربات."""
+        return self._call("setMyProfilePhoto", photo=photo)
+
+    def remove_my_profile_photo(self) -> bool:
+        """حذف عکس پروفایل ربات."""
+        return self._call("removeMyProfilePhoto")
+
     def close(self):
         self._http.close()
 
