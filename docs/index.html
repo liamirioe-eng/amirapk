@@ -111,7 +111,7 @@
 
         /* جستجو */
         .search-wrap {
-            max-width: 640px;
+            max-width: 700px;
             margin: 2rem auto 0;
             position: relative;
         }
@@ -390,7 +390,7 @@
             <div class="stat">📦 <b id="methodCount">68</b> متد</div>
             <div class="stat">🐍 Python 3.9+</div>
             <div class="stat">📜 MIT License</div>
-            <div class="stat">🏷️ v0.8.0</div>
+            <div class="stat">🏷️ v0.9.0</div>
         </div>
         <div class="search-wrap">
             <input type="text" id="search" placeholder="جستجو در متدها..." autocomplete="off">
@@ -413,14 +413,14 @@
             { cat: "اطلاعات ربات", name: "set_webhook", desc: "تنظیم وبهوک", params: "url, certificate" },
             { cat: "اطلاعات ربات", name: "delete_webhook", desc: "حذف وبهوک", params: "" },
             { cat: "اطلاعات ربات", name: "get_webhook_info", desc: "دریافت اطلاعات وبهوک", params: "" },
-            { cat: "پیام‌ها", name: "send_message", desc: "ارسال پیام متنی", params: "chat_id, text, reply_markup, parse_mode" },
+            { cat: "پیام‌ها", name: "send_message", desc: "ارسال پیام متنی", params: "chat_id, text, reply_markup, parse_mode, message_thread_id" },
             { cat: "پیام‌ها", name: "forward_message", desc: "فوروارد پیام", params: "chat_id, from_chat_id, message_id" },
             { cat: "پیام‌ها", name: "copy_message", desc: "کپی پیام", params: "chat_id, from_chat_id, message_id" },
             { cat: "پیام‌ها", name: "edit_message_text", desc: "ویرایش متن پیام", params: "chat_id, message_id, text" },
             { cat: "پیام‌ها", name: "edit_message_caption", desc: "ویرایش کپشن", params: "chat_id, message_id, caption" },
             { cat: "پیام‌ها", name: "edit_message_reply_markup", desc: "ویرایش کیبورد پیام", params: "chat_id, message_id, reply_markup" },
             { cat: "پیام‌ها", name: "delete_message", desc: "حذف پیام", params: "chat_id, message_id" },
-            { cat: "مدیا", name: "send_photo", desc: "ارسال عکس", params: "chat_id, photo, caption" },
+            { cat: "مدیا", name: "send_photo", desc: "ارسال عکس", params: "chat_id, photo, caption, message_thread_id" },
             { cat: "مدیا", name: "send_audio", desc: "ارسال فایل صوتی", params: "chat_id, audio, caption" },
             { cat: "مدیا", name: "send_document", desc: "ارسال فایل", params: "chat_id, document, caption" },
             { cat: "مدیا", name: "send_video", desc: "ارسال ویدیو", params: "chat_id, video, caption" },
@@ -471,7 +471,8 @@
             { cat: "تاپیک‌ها", name: "create_forum_topic", desc: "ساخت تاپیک", params: "chat_id, name" },
             { cat: "تاپیک‌ها", name: "edit_forum_topic", desc: "ویرایش تاپیک", params: "chat_id, message_thread_id, name" },
             { cat: "تاپیک‌ها", name: "delete_forum_topic", desc: "حذف تاپیک", params: "chat_id, message_thread_id" },
-            { cat: "وضعیت", name: "send_chat_action", desc: "نمایش وضعیت (در حال تایپ...)", params: "chat_id, action" }
+            { cat: "وضعیت", name: "send_chat_action", desc: "نمایش وضعیت (در حال تایپ...)", params: "chat_id, action" },
+            { cat: "اطلاعات ربات", name: "get_user", desc: "دریافت اطلاعات کاربر با آیدی", params: "user_id" }
         ];
 
         const content = document.getElementById('content');
