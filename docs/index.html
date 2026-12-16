@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مستندات amirapk | کتابخانه بله</title>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
     <style>
         :root {
             --bg: #0a0e17;
@@ -30,7 +30,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
-            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.7;
@@ -48,7 +48,7 @@
             background: 
                 radial-gradient(circle at 20% 30%, var(--primary-glow), transparent 40%),
                 radial-gradient(circle at 80% 70%, rgba(126, 231, 135, 0.1), transparent 40%);
-            animation: float 20s ease-in-out infinite;
+            
             z-index: -1;
             pointer-events: none;
         }
@@ -73,7 +73,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: glow 3s ease-in-out infinite;
+            
         }
         @keyframes glow {
             0%, 100% { filter: drop-shadow(0 0 8px var(--primary-glow)); }
@@ -93,7 +93,7 @@
         }
         .stat {
             background: var(--bg-card);
-            backdrop-filter: blur(12px);
+            
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 0.6rem 1.2rem;
@@ -121,7 +121,7 @@
             border-radius: 14px;
             border: 1px solid var(--border);
             background: var(--bg-card);
-            backdrop-filter: blur(12px);
+            
             color: var(--text);
             font-family: inherit;
             font-size: 1rem;
@@ -171,12 +171,12 @@
 
         .method {
             background: var(--bg-card);
-            backdrop-filter: blur(12px);
+            
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 1rem 1.2rem;
             margin-bottom: 0.75rem;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.15s;
             cursor: default;
             position: relative;
             pointer-events: none;
@@ -257,14 +257,14 @@
             border-radius: 50%;
             border: 1px solid var(--border);
             background: var(--bg-card);
-            backdrop-filter: blur(12px);
+            
             color: var(--text);
             cursor: pointer;
             font-size: 1.4rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s;
+            transition: all 0.15s;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
             z-index: 999;
         }
@@ -388,7 +388,7 @@
             max-width: 480px;
             margin: 1.5rem auto 0;
             background: var(--bg-card);
-            backdrop-filter: blur(12px);
+            
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 0.9rem 1.2rem;
@@ -397,7 +397,7 @@
             justify-content: space-between;
             gap: 0.8rem;
             cursor: pointer;
-            transition: all 0.25s;
+            transition: all 0.15s;
             direction: ltr;
             position: relative;
             overflow: hidden;
@@ -453,7 +453,7 @@
             font-size: 1rem;
             opacity: 0;
             transform: translateY(100%);
-            transition: all 0.3s;
+            transition: all 0.15s;
             z-index: 2;
         }
         .install-box.copied .copied-text {
@@ -466,7 +466,7 @@
             margin-top: 3rem;
             padding: 2rem 1rem;
             background: var(--bg-card);
-            backdrop-filter: blur(12px);
+            
             border: 1px solid var(--border);
             border-radius: 16px;
         }
@@ -486,7 +486,7 @@
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 1rem;
-            transition: all 0.25s;
+            transition: all 0.15s;
         }
         .example-card:hover {
             border-color: var(--primary);
@@ -522,7 +522,7 @@
             width: 280px;
             height: 100vh;
             background: var(--bg-card);
-            backdrop-filter: blur(16px);
+            
             border-left: 1px solid var(--border);
             padding: 2rem 1rem;
             transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -542,7 +542,7 @@
             border-radius: 12px;
             border: 1px solid var(--border);
             background: var(--bg-card);
-            backdrop-filter: blur(12px);
+            
             color: var(--text);
             cursor: pointer;
             font-size: 1.4rem;
@@ -550,7 +550,7 @@
             align-items: center;
             justify-content: center;
             z-index: 1001;
-            transition: all 0.3s;
+            transition: all 0.15s;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
         }
         .sidebar-toggle:hover {
