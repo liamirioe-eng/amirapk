@@ -1,6 +1,6 @@
 """amirapk — کتابخانه‌ای برای اپلیکیشن بله."""
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"
 
 from .core import Client
 from .exceptions import BaleError, APIError

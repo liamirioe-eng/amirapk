@@ -19,6 +19,7 @@ class Client:
         self._token = token
         self._base = BASE_URL.format(token=token)
         self._http = httpx.Client(timeout=timeout)
+        self._self = self  # ارجاع به خود کلاینت
 
     def _call(self, method: str, **params: Any) -> Any:
         """ارسال درخواست به API بله."""
@@ -64,17 +65,17 @@ class Client:
     # ==========================================
     # ۲. ارسال پیام‌ها و فایل‌ها
     # ==========================================
-    def send_message(self, chat_id: int | str, text: str, reply_markup: dict | None = None, reply_to_message_id: int | None = None, parse_mode: str | None = None) -> dict:
-        return self._call("sendMessage", chat_id=chat_id, text=text, reply_markup=reply_markup, reply_to_message_id=reply_to_message_id, parse_mode=parse_mode)
+    def send_message(self, chat_id: int | str, text: str, reply_markup: dict | None = None, reply_to_message_id: int | None = None, parse_mode: str | None = None, message_thread_id: int | None = None) -> dict:
+        return self._call("sendMessage", chat_id=chat_id, text=text, reply_markup=reply_markup, reply_to_message_id=reply_to_message_id, parse_mode=parse_mode, message_thread_id=message_thread_id)
 
-    def send_photo(self, chat_id: int | str, photo: str, caption: str | None = None, reply_markup: dict | None = None) -> dict:
-        return self._call("sendPhoto", chat_id=chat_id, photo=photo, caption=caption, reply_markup=reply_markup)
+    def send_photo(self, chat_id: int | str, photo: str, caption: str | None = None, reply_markup: dict | None = None, message_thread_id: int | None = None) -> dict:
+        return self._call("sendPhoto", chat_id=chat_id, photo=photo, caption=caption, reply_markup=reply_markup, message_thread_id=message_thread_id)
 
     def send_audio(self, chat_id: int | str, audio: str, caption: str | None = None) -> dict:
         return self._call("sendAudio", chat_id=chat_id, audio=audio, caption=caption)
 
-    def send_document(self, chat_id: int | str, document: str, caption: str | None = None) -> dict:
-        return self._call("sendDocument", chat_id=chat_id, document=document, caption=caption)
+    def send_document(self, chat_id: int | str, document: str, caption: str | None = None, message_thread_id: int | None = None) -> dict:
+        return self._call("sendDocument", chat_id=chat_id, document=document, caption=caption, message_thread_id=message_thread_id)
 
     def send_video(self, chat_id: int | str, video: str, caption: str | None = None) -> dict:
         return self._call("sendVideo", chat_id=chat_id, video=video, caption=caption)
@@ -312,6 +313,18 @@ class Client:
     def remove_my_profile_photo(self) -> bool:
         """حذف عکس پروفایل ربات."""
         return self._call("removeMyProfilePhoto")
+
+
+    @property
+    def self(self) -> "Client":
+        """ارجاع به خود کلاینت (برای دسترسی راحت در هندلرها)."""
+        return self._self
+
+
+
+    def get_user(self, user_id: int) -> dict:
+        """دریافت اطلاعات یک کاربر با آیدی."""
+        return self._call("getUser", user_id=user_id)
 
     def close(self):
         self._http.close()

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستندات amirapk | کتابخانه بله</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e17;
+            --bg-card: rgba(22, 27, 34, 0.7);
+            --border: rgba(48, 54, 61, 0.8);
+            --text: #e6edf3;
+            --text-dim: #8b949e;
+            --primary: #58a6ff;
+            --primary-glow: rgba(88, 166, 255, 0.3);
+            --accent: #7ee787;
+            --danger: #ff7b72;
+            --warning: #d29922;
+        }
+        body.light {
+            --bg: #f0f6fc;
+            --bg-card: rgba(255, 255, 255, 0.75);
+            --border: rgba(208, 215, 222, 0.8);
+            --text: #1f2328;
+            --text-dim: #57606a;
+            --primary: #0969da;
+            --primary-glow: rgba(9, 105, 218, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background 0.4s, color 0.4s;
+            overflow-x: hidden;
+        }
+        /* پس‌زمینه گرادینت متحرک */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, var(--primary-glow), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(126, 231, 135, 0.1), transparent 40%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-3%, 3%) rotate(5deg); }
+        }
+
+        /* هدر */
+        header {
+            padding: 3rem 1rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+        }
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 8px var(--primary-glow)); }
+            50% { filter: drop-shadow(0 0 20px var(--primary-glow)); }
+        }
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .stat {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.6rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px var(--primary-glow);
+        }
+        .stat b { color: var(--primary); font-size: 1.1rem; }
+
+        /* جستجو */
+        .search-wrap {
+            max-width: 640px;
+            margin: 2rem auto 0;
+            position: relative;
+        }
+        .search-wrap input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.2rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+        .search-wrap input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+        .search-wrap::before {
+            content: '🔍';
+            position: absolute;
+            right: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            opacity: 0.6;
+        }
+
+        /* محتوا */
+        main { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+        .category { margin-bottom: 2.5rem; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .category h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+        .category h2::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(var(--primary), var(--accent));
+            border-radius: 4px;
+        }
+
+        .method {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.75rem;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+            position: relative;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .method::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--primary-glow));
+            transition: width 0.3s;
+        }
+        .method:hover {
+            border-color: var(--primary);
+            transform: translateX(-6px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        .method:hover::before { width: 100%; }
+        .method code {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent);
+            direction: ltr;
+            display: inline-block;
+        }
+        .method p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-top: 0.4rem;
+        }
+        .params {
+            margin-top: 0.6rem;
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 0.4rem 0.7rem;
+            display: inline-block;
+            direction: ltr;
+            font-family: 'Courier New', monospace;
+        }
+        .params span { color: var(--warning); }
+
+        .no-result {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            display: none;
+        }
+        .no-result::before {
+            content: '😔';
+            display: block;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-dim);
+            border-top: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        footer .heart { color: var(--danger); }
+
+        /* دکمه تم */
+        .theme-toggle {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+        }
+        .theme-toggle:hover {
+            transform: rotate(20deg) scale(1.1);
+            border-color: var(--primary);
+        }
+
+        /* اسکرول‌بار */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--accent));
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .logo { font-size: 1.8rem; }
+            header { padding: 2rem 1rem 1.5rem; }
+            .method code { font-size: 0.9rem; }
+        }
+    
+        .copy-btn {
+            pointer-events: auto;
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.4rem 0.7rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .method:hover .copy-btn {
+            opacity: 1;
+        }
+        .copy-btn:hover {
+            transform: translateY(-50%) scale(1.05);
+        }
+        .copy-btn.copied {
+            background: var(--accent);
+            color: #0a0e17;
+        }
+        .method { position: relative; }
+
+    
+        .method {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            cursor: default;
+        }
+        .method:active, .method:focus {
+            outline: none;
+            background: var(--bg-card) !important;
+            border-color: var(--border) !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        .method:hover {
+            transform: translateX(-6px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        .method:active {
+            transform: translateX(-6px);
+        }
+
+    
+        button, .theme-toggle, .copy-btn {
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+        button:focus, button:active, .theme-toggle:focus, .theme-toggle:active, .copy-btn:focus, .copy-btn:active {
+            outline: none;
+            box-shadow: none;
+            background: var(--bg-card);
+            color: var(--text);
+        }
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+        /* تم روشن: پس‌زمینه کاملاً سفید */
+        body.light {
+            background: #ffffff !important;
+            color: #1f2328;
+        }
+        body.light::before {
+            display: none !important;
+        }
+        body.light header {
+            background: transparent;
+        }
+        body.light .method {
+            background: #ffffff;
+            border-color: #d0d7de;
+        }
+        body.light .method:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+        body.light .search-wrap input {
+            background: #f6f8fa;
+            color: #1f2328;
+        }
+        body.light .stat {
+            background: #f6f8fa;
+        }
+        body.light .params {
+            background: #f0f0f0;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="logo">⚡ amirapk</h1>
+        <p class="subtitle">کتابخانه‌ی پایتون برای Bot API بله</p>
+        <div class="stats">
+            <div class="stat">📦 <b id="methodCount">68</b> متد</div>
+            <div class="stat">🐍 Python 3.9+</div>
+            <div class="stat">📜 MIT License</div>
+            <div class="stat">🏷️ v0.8.0</div>
+        </div>
+        <div class="search-wrap">
+            <input type="text" id="search" placeholder="جستجو در متدها..." autocomplete="off">
+        </div>
+    </header>
+
+    <main id="content"></main>
+    <div class="no-result" id="noResult">متدی با این نام پیدا نشد!</div>
+
+    <footer>
+        ساخته شده با <span class="heart">❤️</span> برای جامعه‌ی پایتون بله • <b>amirapk</b> © 2026
+    </footer>
+
+    <button class="theme-toggle" onclick="toggleTheme(event)" title="تغییر تم">🌙</button>
+
+    <script>
+        const methods = [
+            { cat: "اطلاعات ربات", name: "get_me", desc: "دریافت اطلاعات ربات", params: "" },
+            { cat: "اطلاعات ربات", name: "get_updates", desc: "دریافت پیام‌های جدید (Polling)", params: "offset, limit, timeout" },
+            { cat: "اطلاعات ربات", name: "set_webhook", desc: "تنظیم وبهوک", params: "url, certificate" },
+            { cat: "اطلاعات ربات", name: "delete_webhook", desc: "حذف وبهوک", params: "" },
+            { cat: "اطلاعات ربات", name: "get_webhook_info", desc: "دریافت اطلاعات وبهوک", params: "" },
+            { cat: "پیام‌ها", name: "send_message", desc: "ارسال پیام متنی", params: "chat_id, text, reply_markup, parse_mode" },
+            { cat: "پیام‌ها", name: "forward_message", desc: "فوروارد پیام", params: "chat_id, from_chat_id, message_id" },
+            { cat: "پیام‌ها", name: "copy_message", desc: "کپی پیام", params: "chat_id, from_chat_id, message_id" },
+            { cat: "پیام‌ها", name: "edit_message_text", desc: "ویرایش متن پیام", params: "chat_id, message_id, text" },
+            { cat: "پیام‌ها", name: "edit_message_caption", desc: "ویرایش کپشن", params: "chat_id, message_id, caption" },
+            { cat: "پیام‌ها", name: "edit_message_reply_markup", desc: "ویرایش کیبورد پیام", params: "chat_id, message_id, reply_markup" },
+            { cat: "پیام‌ها", name: "delete_message", desc: "حذف پیام", params: "chat_id, message_id" },
+            { cat: "مدیا", name: "send_photo", desc: "ارسال عکس", params: "chat_id, photo, caption" },
+            { cat: "مدیا", name: "send_audio", desc: "ارسال فایل صوتی", params: "chat_id, audio, caption" },
+            { cat: "مدیا", name: "send_document", desc: "ارسال فایل", params: "chat_id, document, caption" },
+            { cat: "مدیا", name: "send_video", desc: "ارسال ویدیو", params: "chat_id, video, caption" },
+            { cat: "مدیا", name: "send_animation", desc: "ارسال GIF", params: "chat_id, animation, caption" },
+            { cat: "مدیا", name: "send_voice", desc: "ارسال ویس", params: "chat_id, voice, caption" },
+            { cat: "مدیا", name: "send_media_group", desc: "ارسال آلبوم", params: "chat_id, media" },
+            { cat: "مدیا", name: "send_sticker", desc: "ارسال استیکر (شامل tgs متحرک)", params: "chat_id, sticker" },
+            { cat: "مدیا", name: "send_location", desc: "ارسال موقعیت مکانی", params: "chat_id, latitude, longitude" },
+            { cat: "مدیا", name: "send_contact", desc: "ارسال مخاطب", params: "chat_id, phone_number, first_name" },
+            { cat: "چت و گروه", name: "get_chat", desc: "دریافت اطلاعات چت", params: "chat_id" },
+            { cat: "چت و گروه", name: "get_chat_administrators", desc: "لیست ادمین‌ها", params: "chat_id" },
+            { cat: "چت و گروه", name: "get_chat_members_count", desc: "تعداد اعضا", params: "chat_id" },
+            { cat: "چت و گروه", name: "get_chat_member", desc: "اطلاعات یک عضو", params: "chat_id, user_id" },
+            { cat: "چت و گروه", name: "leave_chat", desc: "ترک گروه", params: "chat_id" },
+            { cat: "چت و گروه", name: "set_chat_title", desc: "تغییر نام گروه", params: "chat_id, title" },
+            { cat: "چت و گروه", name: "set_chat_description", desc: "تغییر توضیحات گروه", params: "chat_id, description" },
+            { cat: "چت و گروه", name: "set_chat_photo", desc: "تغییر عکس گروه", params: "chat_id, photo" },
+            { cat: "چت و گروه", name: "delete_chat_photo", desc: "حذف عکس گروه", params: "chat_id" },
+            { cat: "چت و گروه", name: "create_chat_invite_link", desc: "ساخت لینک دعوت", params: "chat_id" },
+            { cat: "چت و گروه", name: "revoke_chat_invite_link", desc: "لغو لینک دعوت", params: "chat_id, invite_link" },
+            { cat: "چت و گروه", name: "export_chat_invite_link", desc: "دریافت لینک اصلی", params: "chat_id" },
+            { cat: "اعضا", name: "ban_chat_member", desc: "بن کردن عضو", params: "chat_id, user_id" },
+            { cat: "اعضا", name: "unban_chat_member", desc: "آنبن کردن عضو", params: "chat_id, user_id" },
+            { cat: "اعضا", name: "promote_chat_member", desc: "ارتقا به ادمین", params: "chat_id, user_id" },
+            { cat: "سنجاق", name: "pin_chat_message", desc: "سنجاق پیام", params: "chat_id, message_id" },
+            { cat: "سنجاق", name: "unpin_chat_message", desc: "برداشتن سنجاق", params: "chat_id" },
+            { cat: "سنجاق", name: "unpin_all_chat_messages", desc: "حذف همه سنجاق‌ها", params: "chat_id" },
+            { cat: "فایل", name: "get_file", desc: "دریافت لینک فایل", params: "file_id" },
+            { cat: "فایل", name: "download_file", desc: "دانلود فیزیکی فایل", params: "file_id, save_path" },
+            { cat: "دکمه‌ها", name: "answer_callback_query", desc: "پاسخ به کلیک دکمه", params: "callback_query_id, text, show_alert" },
+            { cat: "استیکر", name: "upload_sticker_file", desc: "آپلود فایل استیکر", params: "user_id, png_sticker" },
+            { cat: "استیکر", name: "create_new_sticker_set", desc: "ساخت پکیج استیکر", params: "user_id, name, title, png_sticker, emojis" },
+            { cat: "استیکر", name: "add_sticker_to_set", desc: "اضافه کردن استیکر به پکیج", params: "user_id, name, png_sticker, emojis" },
+            { cat: "پرداخت", name: "send_invoice", desc: "ارسال فاکتور", params: "chat_id, title, description, payload, prices" },
+            { cat: "پرداخت", name: "answer_pre_checkout_query", desc: "پاسخ به پیش‌فاکتور", params: "pre_checkout_query_id, ok" },
+            { cat: "پرداخت", name: "create_invoice_link", desc: "ساخت لینک پرداخت", params: "title, description, payload, prices" },
+            { cat: "اختصاصی بله", name: "ask_review", desc: "درخواست ثبت نظر", params: "chat_id" },
+            { cat: "اختصاصی بله", name: "inquire_transaction", desc: "استعلام تراکنش", params: "transaction_id" },
+            { cat: "تنظیمات ربات", name: "set_my_settings", desc: "تغییر تنظیمات ربات", params: "settings" },
+            { cat: "تنظیمات ربات", name: "set_my_name", desc: "تغییر نام ربات", params: "name" },
+            { cat: "تنظیمات ربات", name: "get_my_name", desc: "دریافت نام ربات", params: "" },
+            { cat: "تنظیمات ربات", name: "set_my_description", desc: "تغییر توضیحات ربات", params: "description" },
+            { cat: "تنظیمات ربات", name: "get_my_description", desc: "دریافت توضیحات ربات", params: "" },
+            { cat: "تنظیمات ربات", name: "set_my_profile_photo", desc: "تغییر عکس پروفایل", params: "photo" },
+            { cat: "تنظیمات ربات", name: "remove_my_profile_photo", desc: "حذف عکس پروفایل", params: "" },
+            { cat: "تنظیمات ربات", name: "set_my_commands", desc: "تنظیم منوی دستورات", params: "commands" },
+            { cat: "تنظیمات ربات", name: "get_my_commands", desc: "دریافت منوی دستورات", params: "" },
+            { cat: "تاپیک‌ها", name: "create_forum_topic", desc: "ساخت تاپیک", params: "chat_id, name" },
+            { cat: "تاپیک‌ها", name: "edit_forum_topic", desc: "ویرایش تاپیک", params: "chat_id, message_thread_id, name" },
+            { cat: "تاپیک‌ها", name: "delete_forum_topic", desc: "حذف تاپیک", params: "chat_id, message_thread_id" },
+            { cat: "وضعیت", name: "send_chat_action", desc: "نمایش وضعیت (در حال تایپ...)", params: "chat_id, action" }
+        ];
+
+        const content = document.getElementById('content');
+        const noResult = document.getElementById('noResult');
+        const searchInput = document.getElementById('search');
+        const methodCount = document.getElementById('methodCount');
+
+        methodCount.textContent = methods.length;
+
+        function render(filter = '') {
+            content.innerHTML = '';
+            const f = filter.trim().toLowerCase();
+            const filtered = methods.filter(m => 
+                m.name.toLowerCase().includes(f) ||
+                m.desc.toLowerCase().includes(f) ||
+                m.cat.toLowerCase().includes(f)
+            );
+
+            if (filtered.length === 0) {
+                noResult.style.display = 'block';
+                return;
+            }
+            noResult.style.display = 'none';
+
+            const categories = {};
+            filtered.forEach(m => {
+                if (!categories[m.cat]) categories[m.cat] = [];
+                categories[m.cat].push(m);
+            });
+
+            for (const [cat, items] of Object.entries(categories)) {
+                const catDiv = document.createElement('div');
+                catDiv.className = 'category';
+                catDiv.innerHTML = `<h2>${cat} <span style="font-size:0.8rem;color:var(--text-dim);font-weight:400">(${items.length})</span></h2>`;
+                items.forEach(m => {
+                    const mDiv = document.createElement('div');
+                    mDiv.className = 'method';
+                    mDiv.innerHTML = `
+                        <code>${m.name}()</code>
+                        <p>${m.desc}</p>
+                        ${m.params ? `<div class="params"><span>پارامترها:</span> ${m.params}</div>` : ''}
+                        ${m.params ? `<button class="copy-btn" data-copy="copyParams(event, '${m.params.replace(/'/g, "\\'")}')">📋 کپی</button>` : ''}
+                    `;
+                    catDiv.appendChild(mDiv);
+                });
+                content.appendChild(catDiv);
+            }
+        }
+
+        searchInput.addEventListener('input', (e) => render(e.target.value));
+        render();
+
+        
+        function copyParams(event, text) {
+            event.stopPropagation();
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                btn.textContent = '✅ کپی شد!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 کپی';
+                    btn.classList.remove('copied');
+                }, 1500);
+            });
+        }
+
+        function toggleTheme(event) {
+            event.stopPropagation();
+            document.body.classList.toggle('light');
+            const btn = document.querySelector('.theme-toggle');
+            btn.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
+            btn.blur();
+        }
+    </script>
+</body>
+</html>
