@@ -662,9 +662,43 @@
         </div>
     </header>
 
-    <main id="content" class="methods-anchor">
+    <div class="tab-container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('methods')">📚 متدها</button>
+            <button class="tab" onclick="switchTab('examples')">💡 مثال‌ها</button>
+        </div>
 
-    </main>
+        <div class="tab-content active" id="methods-tab">
+            <main id="content" class="methods-anchor">
+
+            </main>
+            <div class="no-result" id="noResult">متدی با این نام پیدا نشد!</div>
+        </div>
+
+        <div class="tab-content" id="examples-tab">
+            <div class="examples-section">
+                <h2>📚 مثال‌های کاربردی</h2>
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <h3>🤖 ربات اکو</h3>
+                        <p>یه ربات ساده که پیام‌های کاربر رو تکرار می‌کنه.</p>
+                    </div>
+                    <div class="example-card">
+                        <h3>⌨️ کیبورد شیشه‌ای</h3>
+                        <p>ساخت دکمه‌های تعاملی با callback_data.</p>
+                    </div>
+                    <div class="example-card">
+                        <h3>👥 مدیریت گروه</h3>
+                        <p>اخراج، بن، ارتقا و مدیریت اعضای گروه.</p>
+                    </div>
+                    <div class="example-card">
+                        <h3>📸 ارسال مدیا</h3>
+                        <p>ارسال عکس، ویدیو و فایل با کپشن.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 
 
