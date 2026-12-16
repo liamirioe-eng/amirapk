@@ -598,6 +598,47 @@
             pointer-events: auto;
         }
 
+    
+        .tab-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+        .tab {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
     </style>
 </head>
 <body>
@@ -624,33 +665,8 @@
     <main id="content" class="methods-anchor">
 
     </main>
-        <div class="examples-section" id="examples">
-            <h2>📚 مثال‌های کاربردی</h2>
-            <div class="examples-grid">
-                <div class="example-card">
-                    <h3>🤖 ربات اکو</h3>
-                    <p>یه ربات ساده که پیام‌های کاربر رو تکرار می‌کنه.</p>
-                    <a href="#echo" class="example-link">مشاهده کد ←</a>
-                </div>
-                <div class="example-card">
-                    <h3>⌨️ کیبورد شیشه‌ای</h3>
-                    <p>ساخت دکمه‌های تعاملی با callback_data.</p>
-                    <a href="#keyboard" class="example-link">مشاهده کد ←</a>
-                </div>
-                <div class="example-card">
-                    <h3>👥 مدیریت گروه</h3>
-                    <p>اخراج، بن، ارتقا و مدیریت اعضای گروه.</p>
-                    <a href="#group" class="example-link">مشاهده کد ←</a>
-                </div>
-                <div class="example-card">
-                    <h3>📸 ارسال مدیا</h3>
-                    <p>ارسال عکس، ویدیو و فایل با کپشن.</p>
-                    <a href="#media" class="example-link">مشاهده کد ←</a>
-                </div>
-            </div>
-        </div>
 
-    <div class="no-result" id="noResult">متدی با این نام پیدا نشد!</div>
+
 
     <footer>
         ساخته شده با <span class="heart">❤️</span> برای جامعه‌ی پایتون بله • <b>amirapk</b> © 2026
@@ -805,6 +821,21 @@
         }
 
         
+        
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            
+            if (tabName === 'methods') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('methods-tab').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('examples-tab').classList.add('active');
+            }
+            closeSidebar();
+        }
+
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('open');
             document.querySelector('.sidebar-overlay').classList.toggle('active');
