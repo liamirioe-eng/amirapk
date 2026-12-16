@@ -381,14 +381,17 @@
         }
 
     
+        
+
+    
         .install-box {
-            max-width: 500px;
+            max-width: 480px;
             margin: 1.5rem auto 0;
             background: var(--bg-card);
             backdrop-filter: blur(12px);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 0.8rem 1rem;
+            padding: 0.9rem 1.2rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -396,11 +399,22 @@
             cursor: pointer;
             transition: all 0.25s;
             direction: ltr;
+            position: relative;
+            overflow: hidden;
         }
+        .install-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, var(--primary-glow));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .install-box:hover::before { opacity: 0.3; }
         .install-box:hover {
             border-color: var(--primary);
-            box-shadow: 0 0 20px var(--primary-glow);
-            transform: translateY(-2px);
+            box-shadow: 0 0 24px var(--primary-glow);
+            transform: translateY(-3px);
         }
         .install-box code {
             font-family: 'Courier New', monospace;
@@ -409,21 +423,94 @@
             font-weight: 700;
             flex: 1;
             text-align: left;
+            position: relative;
+            z-index: 1;
         }
         .install-box .copy-icon {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             opacity: 0.7;
             transition: all 0.2s;
+            position: relative;
+            z-index: 1;
         }
         .install-box:hover .copy-icon {
             opacity: 1;
-            transform: scale(1.15);
+            transform: scale(1.2);
         }
         .install-box.copied {
             border-color: var(--accent);
+            background: rgba(126, 231, 135, 0.15);
         }
-        .install-box.copied .copy-icon {
+        .install-box .copied-text {
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            color: #0a0e17;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: all 0.3s;
+            z-index: 2;
+        }
+        .install-box.copied .copied-text {
             opacity: 1;
+            transform: translateY(0);
+        }
+
+    
+        .examples-section {
+            margin-top: 3rem;
+            padding: 2rem 1rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+        .examples-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .example-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            transition: all 0.25s;
+        }
+        .example-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px var(--primary-glow);
+        }
+        .example-card h3 {
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        .example-card p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 0.8rem;
+        }
+        .example-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .example-link:hover {
+            text-decoration: underline;
         }
 
     </style>
@@ -444,11 +531,39 @@
         <div class="install-box" onclick="copyInstall(this)" title="کلیک برای کپی">
             <span class="copy-icon">📋</span>
             <code>pip install amirapk</code>
+            <div class="copied-text">✅ کپی شد!</div>
         </div>
         </div>
     </header>
 
-    <main id="content"></main>
+    <main id="content">
+        <div class="examples-section">
+            <h2>📚 مثال‌های کاربردی</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <h3>🤖 ربات اکو</h3>
+                    <p>یه ربات ساده که پیام‌های کاربر رو تکرار می‌کنه.</p>
+                    <a href="#echo" class="example-link">مشاهده کد ←</a>
+                </div>
+                <div class="example-card">
+                    <h3>⌨️ کیبورد شیشه‌ای</h3>
+                    <p>ساخت دکمه‌های تعاملی با callback_data.</p>
+                    <a href="#keyboard" class="example-link">مشاهده کد ←</a>
+                </div>
+                <div class="example-card">
+                    <h3>👥 مدیریت گروه</h3>
+                    <p>اخراج، بن، ارتقا و مدیریت اعضای گروه.</p>
+                    <a href="#group" class="example-link">مشاهده کد ←</a>
+                </div>
+                <div class="example-card">
+                    <h3>📸 ارسال مدیا</h3>
+                    <p>ارسال عکس، ویدیو و فایل با کپشن.</p>
+                    <a href="#media" class="example-link">مشاهده کد ←</a>
+                </div>
+            </div>
+        </div>
+
+    </main>
     <div class="no-result" id="noResult">متدی با این نام پیدا نشد!</div>
 
     <footer>
@@ -584,13 +699,9 @@
         function copyInstall(el) {
             navigator.clipboard.writeText('pip install amirapk').then(() => {
                 el.classList.add('copied');
-                const icon = el.querySelector('.copy-icon');
-                const original = icon.textContent;
-                icon.textContent = '✅';
                 setTimeout(() => {
-                    icon.textContent = original;
                     el.classList.remove('copied');
-                }, 1500);
+                }, 1800);
             });
         }
 
